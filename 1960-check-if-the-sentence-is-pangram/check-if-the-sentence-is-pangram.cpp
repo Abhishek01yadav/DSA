@@ -1,20 +1,17 @@
 class Solution {
 public:
     bool checkIfPangram(string sentence) {
-       int cnt=0;
-       int n=sentence.size();
-       int i=0;
-       sort(sentence.begin(),sentence.end());
-   
-       while(i<n){
-        if(sentence[i]!=sentence[i+1]) 
-        {
-            cnt++;
-            i++;
+        bool seen[26]={};
+int cnt=0;
+        for(auto ch : sentence){
+            if(!seen[ch-'a']){
+                seen[ch-'a']=true;
+                cnt++;
+
+            }
+            if(cnt == 26) return true;
         }
-        else i++;
-       }
-       return cnt >= 26;
-       
+
+       return false; 
     }
 };
