@@ -9,16 +9,14 @@ bool isvowel(char ch){
          int n=s.size();
         
      
-        int cnt1=0,cnt2=0;
+        int balance=0;
         for(int i=0;i<n/2;i++){
-            if(isvowel(s[i])) cnt1++;
+            if(isvowel(s[i])) balance++;
+            if(isvowel(s[i+n/2])) balance--;
             
         }
-          for(int i=n/2;i<n;i++){
-            if(isvowel(s[i])) cnt2++;
-            
-        }
-        return cnt1==cnt2;
+          
+        return balance==0;
        
     }
 };
