@@ -13,18 +13,19 @@ int solve(string &s1 ,string &s2 ,int idx1,int idx2, vector<vector<int>>&dp){
 }
     int longestCommonSubsequence(string s1, string s2) {
         m=s1.size(),n=s2.size();
+        //dp[i][j]-> [0 se i k ] [0 se j tk]
        vector<vector<int>>dp(m+1,vector<int>(n+1,0));
-       for(int i=m-1;i>=0;i--){
-        for(int j=n-1;j>=0;j--){
-           if(s1[i]==s2[j])  dp[i][j]= 1+ dp[i+1][j+1];
+       for(int i=0;i<m;i++){
+        for(int j=0;j<n;j++){
+           if(s1[i]==s2[j])  dp[i][j]=  1 + ((i>0 && j>0) ? dp[i-1][j-1] : 0);
 
            else{
-            dp[i][j]=max(dp[i+1][j],dp[i][j+1]);
+            dp[i][j]=max( (i>0)? dp[i-1][j] : 0, (j>0)? dp[i][j-1] : 0);
 
            }
         }
        }
-       return dp[0][0];
+       return dp[m-1][n-1];
 
        
         
