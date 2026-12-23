@@ -1,62 +1,20 @@
 class Solution {
 public:
-    int longestCommonSubsequence(string text1, string text2) {
-        int n=text1.size();
-        int m=text2.size();
+int m,n;
+int dp[1001][1001];
+int solve(string &s1 ,string &s2 ,int idx1,int idx2){
+    if(idx1 >= m || idx2 >= n) return 0;
 
-        vector<vector<int>>dp(n+1,vector<int>(m+1,0));
+    if(dp[idx1][idx2] !=-1) return dp[idx1][idx2];
 
-
-//base casse
-        for(int i=0;i<=n;i++){
-            dp[i][0]=0;
-        }
-         for(int j=0;j<=m;j++){
-            dp[0][j]=0;
-        }
-
-        for(int i=1;i<=n;i++){
-            for(int j=1;j<=m;j++){
-                if(text1[i-1]==text2[j-1]){
-                    dp[i][j]=1+dp[i-1][j-1];
-                }
-                else{
-                    dp[i][j]=max(dp[i-1][j],dp[i][j-1]);
-                }
-
-
-            }
-        }
-
-        int i=n,j=m;
-        string lcs="";
-
-       while(i>0 && j>0){
-        if(text1[i-1]==text2[j-1]){
-            lcs+=text1[i-1];
-            i--; j--;
-
-        }
-
-        else if(dp[i-1][j]> dp[i][j-1]){
-            i--;
-        }
-
-        else {
-            j--;
-        }
-
-       }
-
-       reverse(begin(lcs),end(lcs));
-
-cout<<lcs<<endl;
-
-
-
-
-
-return dp[n][m];
+    if(s1[idx1] == s2[idx2]) return  dp[idx1][idx2]=1+ solve(s1,s2,idx1+1,idx2+1);
+   
+   return dp[idx1][idx2]= max  (solve(s1,s2,idx1+1,idx2), solve(s1,s2,idx1,idx2+1));
+}
+    int longestCommonSubsequence(string s1, string s2) {
+        m=s1.size(),n=s2.size();
+        memset(dp,-1,sizeof(dp));
+        return solve(s1,s2,0,0);
         
     }
 };
