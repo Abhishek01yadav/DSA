@@ -15,8 +15,10 @@ public:
                
               
             }
-             len = r - l + 1;
+        if(cnt <=k)   
+        {  len = r - l + 1;
             maxlen = max(len, maxlen);
+        }
 
             r++;
         }
