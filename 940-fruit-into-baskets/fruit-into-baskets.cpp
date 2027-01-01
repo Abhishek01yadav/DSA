@@ -1,37 +1,29 @@
 class Solution {
 public:
     int totalFruit(vector<int>& fruits) {
-        int n=fruits.size();
-        int l=0,r=0,len=0,maxlen=0;
-        unordered_map<int,int>mp;
-int cnt=0;
-        while(r < n){
-            
-                mp[fruits[r]]++;
+        int n = fruits.size();
+        int l = 0, r = 0, len = 0, maxlen = 0;
+        unordered_map<int, int> mp;
+        int cnt = 0;
+        while (r < n) {
 
-            
+            mp[fruits[r]]++;
 
-            if(mp.size() > 2){
-              
+            if (mp.size() > 2) {
+
                 mp[fruits[l]]--;
-              
-                if(mp[fruits[l]] == 0){
+
+                if (mp[fruits[l]] == 0) {
                     mp.erase(fruits[l]);
-                    
                 }
                 l++;
             }
-            
-             len=r-l+1;
-            maxlen=max(len,maxlen);
+            len = r - l + 1;
+            maxlen = max(len, maxlen);
 
-           
-         r++;
-            
+            r++;
         }
-        cout<<mp.size();
+        cout << mp.size();
         return maxlen;
-
-        
     }
 };
