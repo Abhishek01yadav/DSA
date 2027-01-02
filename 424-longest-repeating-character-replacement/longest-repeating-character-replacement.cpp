@@ -11,17 +11,12 @@ public:
 
             // window invalid
 
-            while ((r - l + 1) - maxf> k) {
+            if((r - l + 1) - maxf> k) {
                     hash[s[l] - 'A']--;
-                    maxf = 0;
-                    for (int i = 0; i < 26; i++) {
-                        maxf = max(hash[i], maxf);
-                    }
                     l++;
                 }
 
             len = r - l + 1;
-
             maxlen = max(len, maxlen);
             r++;
         }
